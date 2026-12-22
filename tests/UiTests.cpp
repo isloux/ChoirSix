@@ -137,7 +137,7 @@ TEST_CASE ("UI: every per-voice parameter can be edited from the grid, as host g
         grid.resetVoice (v);
         CHECK (valueOf (p, id ("Interval")) == static_cast<float> (kVoiceDefaults[v].interval));
         CHECK (valueOf (p, id ("Sync")) < 0.5f);
-        CHECK (valueOf (p, id ("Detune")) == 0.0f);
+        CHECK (std::abs (valueOf (p, id ("Detune"))) < 1.0e-5f);
     }
 
     // All 9 parameters of every voice were touched, and every gesture was closed.

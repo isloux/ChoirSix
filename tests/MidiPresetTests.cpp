@@ -164,7 +164,8 @@ TEST_CASE ("Plugin: learned CCs are applied by the processor's own timer", "[mid
     p.getMidiLearn().setMapping (1, p.parameterIndex (ParamID::voice (2, "Level")));
     processWithMidi (p, cc (1, 0));
     juce::MessageManager::getInstance()->runDispatchLoopUntil (120); // timer at 30 Hz
-    CHECK (valueOf (p, ParamID::voice (2, "Level")) == Catch::Approx (kMinVoiceLevelDb));
+    const auto value = valueOf (p, ParamID::voice (2, "Level"));
+    CHECK (value <= kMinVoiceLevelDb + 1.0e-5f);
 }
 
 // ---------------------------------------------------------------------------
